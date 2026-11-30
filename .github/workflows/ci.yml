@@ -1,0 +1,31 @@
+
+name: DocuMind CI
+
+# When should this workflow run?
+on:
+  push:
+    branches:
+      - staging
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+# What should GitHub Actions do?
+jobs:
+  ci:
+    name: CI Initialization
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Get the project files
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Confirm the CI runner works
+      - name: Verify CI environment
+        run: |
+          echo "DocuMind CI is running!"
+          echo "Repository checkout successful."
+          echo "Branch: $GITHUB_REF_NAME"
